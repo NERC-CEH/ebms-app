@@ -47,6 +47,10 @@ const DetailsMain = ({
           <T>common.trap</T>
         </h3>
         <div className="rounded-list">
+          <ProjectMenuItem
+            isDisabled={isDisabled || !!sample.data.locationId}
+            groupId={sample.data.groupId}
+          />
           {!isUsingTemporarySite && (
             <MenuAttrItem
               routerLink={`${url}/trap`}
@@ -151,10 +155,6 @@ const DetailsMain = ({
           <T>common.other</T>
         </h3>
         <div className="rounded-list">
-          <ProjectMenuItem
-            isDisabled={isDisabled || !!sample.data.locationId}
-            groupId={sample.data.groupId}
-          />
           <MenuAttrItemFromModel
             model={sample}
             attr="recorder"

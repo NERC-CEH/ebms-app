@@ -45,6 +45,10 @@ const Edit = ({ sample, isDisabled }: Props) => {
 
       <IonList lines="full">
         <div className="rounded-list">
+          <ProjectMenuItem
+            isDisabled={isDisabled || !!sample.data.locationId}
+            groupId={sample.data.groupId}
+          />
           <IonItem
             routerLink={
               !isDisabled && !sample.data.locationId
@@ -135,10 +139,6 @@ const Edit = ({ sample, isDisabled }: Props) => {
           <T>common.other</T>
         </h3>
         <div className="rounded-list">
-          <ProjectMenuItem
-            isDisabled={isDisabled || !!sample.data.locationId}
-            groupId={sample.data.groupId}
-          />
           <MenuAttrItem
             routerLink={`${baseURL}/recorder`}
             disabled={isDisabled}
