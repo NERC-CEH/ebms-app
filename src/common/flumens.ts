@@ -69,11 +69,11 @@ export {
 export {
   type default as ElasticSample,
   type Media as ElasticSampleMedia,
-} from '@flumens/models/dist/Indicia/ElasticSample.d';
+} from '@flumens/models/dist/Indicia/ElasticSample';
 export {
   type default as ElasticOccurrence,
   type Media as ElasticOccurrenceMedia,
-} from '@flumens/models/dist/Indicia/ElasticOccurrence.d';
+} from '@flumens/models/dist/Indicia/ElasticOccurrence';
 
 // IONIC
 export { default as Page } from '@flumens/ionic/dist/components/Page';
@@ -136,7 +136,8 @@ export {
 } from '@flumens/tailwind/dist/components/Map/Container';
 export { default as CircleMarker } from '@flumens/tailwind/dist/components/Map/Container/LocationMarker/CircleMarker';
 export { default as MapDraw } from '@flumens/tailwind/dist/components/Map/Draw';
-export * from '@flumens/tailwind/dist/components/Map/utils';
+export * from '@flumens/tailwind/dist/components/Map/helpers';
+export * from '@flumens/tailwind/dist/components/Map/hooks';
 export {
   default as Input,
   type Props as InputProps,
@@ -188,7 +189,7 @@ export * from '@flumens/utils/dist/uuid';
 export * from '@flumens/utils/dist/date';
 export { options as sentryOptions } from '@flumens/utils/dist/sentry';
 export { default as device } from '@flumens/utils/dist/device';
-export { default as string } from '@flumens/utils/dist/string';
+export * as string from '@flumens/utils/dist/string';
 export { getCamelCaseObj } from '@flumens/utils/dist/cases';
 export * from '@flumens/utils/dist/location';
 export {

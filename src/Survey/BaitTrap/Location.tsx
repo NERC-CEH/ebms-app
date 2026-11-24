@@ -77,9 +77,10 @@ const BaitTrapLocation = () => {
 
   const onSelectSite = (location?: Location) => {
     sample.data.locationId = location?.id;
-    sample.data[trapsAttr.id] = Number(location?.data[trapCountAttr.id]) || 0;
 
-    sample.data[trapLocationsAttr.id] = sample.data[trapsAttr.id] / 2;
+    const trapCount = Number(location?.data[trapCountAttr.id]) || 0;
+    sample.data[trapsAttr.id] = trapCount;
+    sample.data[trapLocationsAttr.id] = trapCount / 2;
     goBack();
   };
 

@@ -4,7 +4,7 @@ import dotenv from 'dotenv';
 import fs from 'fs';
 // eslint-disable-next-line
 import fetchSheet from '@flumens/fetch-onedrive-excel';
-import { getCamelCaseObj } from '@flumens/utils/dist/cases.js';
+import { getCamelCaseObj } from '@flumens/utils/dist/cases';
 
 dotenv.config({ path: '../../../../.env' });
 

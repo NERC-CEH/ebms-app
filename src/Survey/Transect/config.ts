@@ -182,9 +182,10 @@ const survey: Survey = {
         recorder: z.string({ error: 'transect.recorderInfoMissing' }),
         surveyStartTime: z.string({ error: 'transect.startTimeMissing' }),
         // surveyEndTime: // automatically set on send
-        temperature: z.number({
-          error: 'transect.temperatureRequired',
-        }),
+        temperature: z.custom(
+          value => value !== '' && value !== null && value !== undefined,
+          { error: 'transect.temperatureRequired' }
+        ),
         windSpeed: z.string({ error: 'transect.windSpeedInfo' }),
       })
       .safeParse(attrs).error,

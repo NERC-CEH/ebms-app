@@ -28,6 +28,10 @@ appConfig.plugins.unshift(
 appConfig.resolve.alias = {
   ...appConfig.resolve.alias,
   'drizzle-orm': require('path').dirname(require.resolve('drizzle-orm')),
+  // App and ESM Flumens imports must share the ESM map context.
+  'react-map-gl/mapbox$': require
+    .resolve('react-map-gl/mapbox')
+    .replace(/\.cjs$/, '.js'),
 };
 
 // For capacitor sqlite
