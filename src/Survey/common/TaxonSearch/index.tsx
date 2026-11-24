@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { and, eq, inArray, not, or, SQL, sql } from 'drizzle-orm';
 import { useTranslation } from 'react-i18next';
+import type { SearchResult } from '@flumens/models';
 import {
   IonSearchbar,
   useIonViewDidEnter,
@@ -8,7 +9,6 @@ import {
 } from '@ionic/react';
 import { getLanguageIso } from 'common/config/languages';
 import groups from 'common/data/groups';
-import speciesSearch, { type SearchResult } from 'common/helpers/taxonSearch';
 import taxonLists from 'common/models/collections/taxonLists';
 import { ClassifierSuggestion, Taxon } from 'common/models/occurrence';
 import { taxaStore } from 'common/models/store';
@@ -172,8 +172,7 @@ const TaxonSearch = ({
     const language = getLanguageIso(appModel.data.language);
 
     // search
-    const newSearchResults = await speciesSearch({
-      store: taxaStore,
+    const newSearchResults = await taxaStore.search({
       searchPhrase: newSearchPhrase,
       language,
       where: table =>

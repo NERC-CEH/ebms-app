@@ -1,4 +1,4 @@
-import type { SearchResult } from 'common/helpers/taxonSearch';
+import type { SearchResult } from '@flumens/models';
 
 export type SuggestionResult = SearchResult & {
   isFavourite?: boolean;

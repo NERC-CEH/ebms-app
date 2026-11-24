@@ -55,7 +55,7 @@ class Group extends GroupModel {
 
       // persist the link to the groups_location join table
       const query = new SQLiteInsertBuilder(
-        groupsStore.groupsLocations.table,
+        groupsStore.groupsLocations!.table,
         {} as SQLiteSession<
           'sync',
           unknown,
@@ -81,7 +81,7 @@ class Group extends GroupModel {
 
       // persist the link to the groups_lists join table
       const query = new SQLiteInsertBuilder(
-        groupsStore.groupsLists.table,
+        groupsStore.groupsLists!.table,
         {} as SQLiteSession<
           'sync',
           unknown,

@@ -176,7 +176,7 @@ class Location extends LocationModel<Data> {
 
       // persist the link to the locations_lists join table
       const query = new SQLiteInsertBuilder(
-        locationsStore.locationLists.table,
+        locationsStore.locationLists!.table,
         {} as SQLiteSession<
           'sync',
           unknown,
@@ -188,7 +188,7 @@ class Location extends LocationModel<Data> {
         .values({ locationCid: this.cid, taxonListCid: taxonList.cid })
         .onConflictDoNothing();
 
-      await locationsStore.locationLists.db.query(query.toSQL());
+      await locationsStore.locationLists!.db.query(query.toSQL());
     }
 
     if (!taxonList.locationCids.includes(this.cid)) {

@@ -3,7 +3,6 @@ import { CamelizeKeys } from '@flumens/utils';
 import config from 'common/config';
 import { getLanguageIso } from 'common/config/languages';
 import { getCamelCaseObj } from 'common/flumens';
-import { getCommonNameById } from 'common/helpers/taxonSearch/commonNamesSearch';
 import { taxaStore } from 'common/models/store';
 import appModel from 'models/app';
 import userModel from 'models/user';
@@ -77,8 +76,7 @@ export default async function identify(url: string): Promise<Suggestion[]> {
     // attach common names asynchronously
     const suggestions = await Promise.all(
       normalized.map(async sp => {
-        const commonName = await getCommonNameById(
-          taxaStore,
+        const commonName = await taxaStore.getCommonNameById(
           sp.warehouseId,
           language
         );
