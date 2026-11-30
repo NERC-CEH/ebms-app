@@ -52,6 +52,7 @@ export type Data = Omit<OccurrenceData, 'taxon'> & {
   stage?: string;
   dragonflyStage?: string;
   identifier?: string;
+  identifiedViaDissection?: boolean;
   count?: number;
   [abundanceAttr.id]?: number;
   'count-outside'?: number;
@@ -123,6 +124,13 @@ export default class Occurrence<T extends Data = Data> extends OccurrenceModel<
       });
     }
     /* eslint-enable @typescript-eslint/naming-convention */
+
+    // Warehouse reads and older drafts can contain numeric boolean values.
+    const dissection: unknown = this.data.identifiedViaDissection;
+
+    if (dissection === 0 || dissection === 1) {
+      this.data.identifiedViaDissection = dissection === 1;
+    }
   }
 
   getTaxonName() {

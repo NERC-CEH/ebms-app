@@ -641,6 +641,7 @@
     "enterRecorderS": "Entrez le nom de l'observateur, s'il est différent.",
     "firstQuarter": "Premier quart",
     "full": "Pleine",
+    "identifiedViaDissection": "",
     "identifier": "Identifiant",
     "identify": "Identifier",
     "identifyAll": "Tout identifier",

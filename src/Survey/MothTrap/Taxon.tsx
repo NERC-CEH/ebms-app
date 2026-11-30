@@ -3,13 +3,13 @@ import { observer } from 'mobx-react';
 import { Page, Main, Header, useAlert, useSample } from '@flumens';
 import { NavContext } from '@ionic/react';
 import groups from 'common/data/groups';
-import Media from 'models/media';
 import Occurrence, { Taxon as TaxonData } from 'models/occurrence';
 import Sample from 'models/sample';
 import { getUnknownSpecies, MachineInvolvement } from 'Survey/MothTrap/config';
 import TaxonSearch from 'Survey/common/TaxonSearch';
 import getTaxonListCids from 'Survey/common/getTaxonListCids';
 import showMergeSpeciesAlert from 'Survey/common/showMergeSpeciesAlert';
+import mergeOccurrenceData from './mergeOccurrenceData';
 
 const Taxon = () => {
   const alert = useAlert();
@@ -77,16 +77,7 @@ const Taxon = () => {
       const mergeSpecies = await showMergeSpeciesAlert(alert);
       if (!mergeSpecies) return;
 
-      occWithSameSpecies.data.count =
-        (occWithSameSpecies.data.count || 0) + (occurrence.data.count || 0);
-      occWithSameSpecies.data['count-outside'] =
-        (occWithSameSpecies.data['count-outside'] || 0) +
-        (occurrence.data['count-outside'] || 0);
-
-      while (occurrence.media.length) {
-        const copy = occurrence.media.pop() as Media;
-        occWithSameSpecies.media.push(copy);
-      }
+      mergeOccurrenceData(occWithSameSpecies, occurrence);
       occWithSameSpecies.save();
 
       occurrence.destroy();

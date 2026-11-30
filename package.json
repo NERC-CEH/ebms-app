@@ -46,7 +46,7 @@
     "@capacitor/status-bar": "8.0.3",
     "@flumens/bigu": "0.4.1",
     "@flumens/ionic": "2.0.0-alpha.114",
-    "@flumens/models": "0.33.0",
+    "@flumens/models": "0.34.0",
     "@flumens/tailwind": "0.55.0",
     "@flumens/utils": "0.16.0",
     "@heroicons/react": "2.2.0",

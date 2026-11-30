@@ -641,6 +641,7 @@
     "enterRecorderS": "記録者の名前が異なる場合は入力します。",
     "firstQuarter": "上弦の月",
     "full": "満月",
+    "identifiedViaDissection": "",
     "identifier": "識別機能",
     "identify": "識別する",
     "identifyAll": "すべてを識別",

@@ -105,10 +105,22 @@ test('completes a moth survey with a saved trap and species', async ({
     .click();
   await expect(recordingPage.getByText('Count inside')).toBeVisible();
   await expect(recordingPage.getByText('Count outside')).toBeVisible();
-  await recordingPage
-    .locator('#moth-survey-edit-occurrence')
-    .getByRole('button', { name: 'Back' })
-    .click();
+
+  const occurrencePage = recordingPage.locator('#moth-survey-edit-occurrence');
+  const dissection = occurrencePage.getByLabel('Identified via dissection?');
+  await expect(dissection).not.toBeChecked();
+  await dissection.press('Space');
+  await expect(dissection).toBeChecked();
+  await expect
+    .poll(() =>
+      recordingPage.evaluate(async () => {
+        const [sample] = await (window as any).samplesStore.findAll();
+        return sample?.data.occurrences[0]?.data.identifiedViaDissection;
+      })
+    )
+    .toBe(true);
+
+  await occurrencePage.getByRole('button', { name: 'Back' }).click();
 
   await recordingPage
     .locator('#survey-moth-home')

@@ -4,7 +4,11 @@ import { MachineInvolvement } from 'Survey/MothTrap/config';
 import Occurrence, { type ClassifierSuggestion } from '.';
 
 jest.mock('@flumens', () => ({
-  OccurrenceModel: class {},
+  OccurrenceModel: class {
+    constructor({ data }: { data: unknown }) {
+      Object.assign(this, { data });
+    }
+  },
   validateRemoteModel: jest.fn(),
 }));
 
@@ -45,6 +49,23 @@ const suggestion = (
   }) as ClassifierSuggestion;
 
 describe('Occurrence project extensions', () => {
+  it.each([
+    [0, false],
+    [1, true],
+  ])('normalizes a dissection value of %i to %s', (storedValue, expected) => {
+    // Given
+    const data = {
+      taxon: { warehouseId: 10, scientificName: 'Noctua pronuba' },
+      identifiedViaDissection: storedValue as unknown as boolean,
+    };
+
+    // When
+    const occurrence = new Occurrence({ data });
+
+    // Then
+    expect(occurrence.data.identifiedViaDissection).toBe(expected);
+  });
+
   test('builds classifier audit data for machine and human choices', () => {
     const suggestions = [
       suggestion(10, 0.8, 'First species'),

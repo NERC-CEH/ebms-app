@@ -671,6 +671,7 @@ export default interface Resources {
       "enterRecorderS": "Enter the recorder's name, if different.",
       "firstQuarter": "First quarter",
       "full": "Full",
+      "identifiedViaDissection": "Identified via dissection?",
       "identifier": "Identifier",
       "identify": "Identify",
       "identifyAll": "Identify All",

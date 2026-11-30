@@ -1,10 +1,8 @@
 ## 1.36.0
 
-Extracted shared species search, taxon-list models and stores into Flumens.
+Added an option to mark moths as identified by dissection in moth trap surveys.
 Fixed species name matching across multiple lists.
 Fixed searching for literal percent and underscore characters.
-Improved reliability of concurrent species-list refreshes.
-Prevented malformed species reports from replacing offline species data.
 
 ## 1.35.0
 

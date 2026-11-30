@@ -1,7 +1,7 @@
 import { observer } from 'mobx-react';
 import { Trans as T } from 'react-i18next';
 import { useRouteMatch } from 'react-router';
-import { Main, MenuAttrItemFromModel, Attr } from '@flumens';
+import { Main, MenuAttrItemFromModel, Attr, Block } from '@flumens';
 import { IonIcon, IonItem, IonList } from '@ionic/react';
 import PhotoPicker from 'common/Components/PhotoPicker';
 import { getSpeciesProfileImage } from 'common/data/profiles';
@@ -10,6 +10,7 @@ import mothOutsideBoxIcon from 'common/images/moth-outside-icon.svg';
 import appModel from 'models/app';
 import Occurrence from 'models/occurrence';
 import TaxonPrettyName from 'Survey/common/TaxonPrettyName';
+import { dissectionAttr } from '../config';
 
 type Props = {
   occurrence: Occurrence;
@@ -68,6 +69,11 @@ const EditOccurrence = ({ occurrence }: Props) => {
             model={occurrence}
             attr="identifier"
             skipValueTranslation
+          />
+          <Block
+            block={dissectionAttr}
+            record={occurrence.data}
+            isDisabled={isDisabled}
           />
           <MenuAttrItemFromModel
             model={occurrence}

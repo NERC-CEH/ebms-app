@@ -27,6 +27,7 @@ import GroupHeader from 'Survey/common/GroupHeader';
 import SurveyHeaderButton from 'Survey/common/SurveyHeaderButton';
 import TrainingHeader from 'Survey/common/TrainingHeader';
 import { useOnExit } from 'Survey/common/useExitConfirmation';
+import mergeOccurrenceData from '../mergeOccurrenceData';
 import Main from './Main';
 import './styles.scss';
 
@@ -240,16 +241,7 @@ const HomeController = () => {
     occWithSameSpecies.metadata.mergedOccurrences ??= [];
     occWithSameSpecies.metadata.mergedOccurrences.push(occ.cid);
 
-    occWithSameSpecies.data.count =
-      (occWithSameSpecies.data.count || 0) + (occ.data.count || 0);
-    occWithSameSpecies.data['count-outside'] =
-      (occWithSameSpecies.data['count-outside'] || 0) +
-      (occ.data['count-outside'] || 0);
-
-    while (occ.media.length) {
-      const copy = occ.media.pop() as Media;
-      occWithSameSpecies.media.push(copy);
-    }
+    mergeOccurrenceData(occWithSameSpecies, occ);
 
     occ.destroy();
     occWithSameSpecies.save();

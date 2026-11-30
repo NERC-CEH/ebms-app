@@ -15,6 +15,7 @@ import {
   isValidLocation,
   Location,
   timeFormat,
+  type YesNoInputConf,
 } from '@flumens';
 import { IonIcon, IonImg } from '@ionic/react';
 import config from 'common/config';
@@ -137,6 +138,12 @@ const moonPhaseValues = [
     value: 'Waning crescent',
   },
 ];
+
+export const dissectionAttr = {
+  id: 'identifiedViaDissection',
+  type: 'yesNoInput',
+  title: 'moth.identifiedViaDissection',
+} as const satisfies YesNoInputConf;
 
 export const useTemporarySiteAttr = {
   id: 'temporarySite',
@@ -582,6 +589,11 @@ const survey: Survey = {
       'count-outside': {
         remote: { id: 898 },
       },
+
+      [dissectionAttr.id]: {
+        block: dissectionAttr,
+        remote: { id: 1291 },
+      },
     },
 
     verify(attrs) {
@@ -603,6 +615,7 @@ const survey: Survey = {
         attrs: {
           count: 1,
           'count-outside': 0,
+          identifiedViaDissection: false,
           taxon,
           identifier,
         },
