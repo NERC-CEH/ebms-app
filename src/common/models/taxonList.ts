@@ -2,7 +2,9 @@ import { observable } from 'mobx';
 import axios from 'axios';
 import { z } from 'zod';
 import { ModelData } from '@flumens';
-import { IndiciaTaxonList, type TaxonListOptions } from '@flumens/models';
+import IndiciaTaxonList, {
+  type Options as TaxonListOptions,
+} from '@flumens/models/dist/Indicia/TaxonList';
 import config from 'common/config';
 import { taxonListsStore, taxaStore } from './store';
 

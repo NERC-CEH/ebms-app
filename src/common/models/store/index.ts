@@ -1,10 +1,8 @@
 import { Store } from '@flumens';
-import {
-  GroupsStore,
-  LocationsStore,
-  TaxaStore,
-  TaxonListsStore,
-} from '@flumens/models';
+import GroupsStore from '@flumens/models/dist/Stores/Indicia/Groups';
+import LocationsStore from '@flumens/models/dist/Stores/Indicia/Locations';
+import TaxaStore from '@flumens/models/dist/Stores/Indicia/Taxa';
+import TaxonListsStore from '@flumens/models/dist/Stores/Indicia/TaxonLists';
 import SQLiteDatabase from '@flumens/models/dist/Stores/SQLiteDatabase';
 import { isPlatform } from '@ionic/react';
 
