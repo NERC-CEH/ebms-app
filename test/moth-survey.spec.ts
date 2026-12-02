@@ -70,6 +70,58 @@ test('shows user-created project traps only in the project tab', async ({
   ).not.toBeVisible();
 });
 
+test('merges dissection into the selected moth species only', async ({
+  recordingPage: page,
+}) => {
+  const sampleCid = crypto.randomUUID();
+  const unrelated = { warehouseId: 400, count: 1, dissected: false };
+  // Use the preferred ID even though the search result has a common-name ID.
+  const target = { ...unrelated, warehouseId: 300 };
+  const source = { ...unrelated, warehouseId: 500, dissected: true };
+
+  const sourceCid = await page.evaluate(
+    async ({ sampleCid, species }) => {
+      const now = Date.now();
+      const occurrences = species.map(({ warehouseId, count, dissected }) => ({
+        cid: crypto.randomUUID(),
+        data: {
+          count,
+          'count-outside': 0,
+          taxon: { warehouseId },
+          identifiedViaDissection: dissected,
+        },
+      }));
+
+      await (window as any).samplesStore.save({
+        cid: sampleCid,
+        createdAt: now,
+        updatedAt: now,
+        data: { data: {}, metadata: { survey: 'moth' }, occurrences },
+      });
+
+      return occurrences[2].cid;
+    },
+    { sampleCid, species: [unrelated, target, source] }
+  );
+
+  await page.goto(`/survey/moth/${sampleCid}/occ/${sourceCid}/taxon`);
+  await selectSpecies(page, 'Large Yellow', 'Large Yellow Underwing');
+  await page.getByRole('button', { name: 'Merge', exact: true }).click();
+
+  await expect
+    .poll(() =>
+      page.evaluate(async cid => {
+        const sample = await (window as any).samplesStore.find(cid);
+        return sample.data.occurrences.map(({ data }: any) => ({
+          warehouseId: data.taxon.warehouseId,
+          count: data.count,
+          dissected: data.identifiedViaDissection,
+        }));
+      }, sampleCid)
+    )
+    .toEqual([unrelated, { ...target, count: 2, dissected: true }]);
+});
+
 test('completes a moth survey with a saved trap and species', async ({
   recordingPage,
 }) => {

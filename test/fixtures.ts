@@ -304,6 +304,17 @@ async function seedRecordingData(page: Page) {
   });
 }
 
+export async function prepareRecordingPage(
+  page: Page,
+  seedExtra?: (page: Page) => Promise<void>
+) {
+  await seedRecordingData(page);
+  await seedExtra?.(page);
+  await page.reload();
+  await expect(page.locator('#home-home')).toBeVisible();
+  await page.evaluate(() => (window as any).testing.GPS.mock());
+}
+
 type Fixtures = {
   homePage: Page;
   recordingPage: Page;
@@ -331,15 +342,12 @@ export const test = base.extend<Fixtures>({
     await mockRemoteReads(page);
     await completeFirstRun(page);
     await use(page);
+    await page.unrouteAll({ behavior: 'ignoreErrors' });
   },
 
   recordingPage: async ({ homePage }, use) => {
-    await seedRecordingData(homePage);
-    await homePage.reload();
-    await expect(homePage.locator('#home-home')).toBeVisible();
-    await homePage.evaluate(() => (window as any).testing.GPS.mock());
+    await prepareRecordingPage(homePage);
     await use(homePage);
-    await homePage.unrouteAll({ behavior: 'ignoreErrors' });
   },
 });
 

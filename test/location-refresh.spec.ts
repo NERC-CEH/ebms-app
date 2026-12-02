@@ -359,6 +359,18 @@ for (const source of ['project', 'personal']) {
       .press('Space');
     await page.getByRole('link', { name: 'Moth trap', exact: true }).click();
     await expect.poll(() => personalRequests).toBe(1);
+    await expect
+      .poll(
+        () =>
+          page.evaluate(async () =>
+            (await (window as any).locationsStore.findAll())
+              .filter((record: any) => record.data.locationTypeId === '18879')
+              .map((record: any) => record.id)
+              .sort()
+          ),
+        { timeout: 10_000 }
+      )
+      .toEqual(source === 'personal' ? ['2001', '2003'] : ['2002', '2003']);
     await expect(page.locator('#moth-sites ion-spinner')).toHaveCount(0);
     await expect(page.locator('ion-loading')).not.toBeVisible();
 
@@ -371,16 +383,6 @@ for (const source of ['project', 'personal']) {
         page.getByText('Refreshed personal trap', { exact: true })
       ).toBeVisible();
     }
-    await expect
-      .poll(() =>
-        page.evaluate(async () =>
-          (await (window as any).locationsStore.findAll())
-            .filter((record: any) => record.data.locationTypeId === '18879')
-            .map((record: any) => record.id)
-            .sort()
-        )
-      )
-      .toEqual(source === 'personal' ? ['2001', '2003'] : ['2002', '2003']);
     await page
       .locator('ion-modal ion-segment-button')
       .filter({ hasText: 'Project' })

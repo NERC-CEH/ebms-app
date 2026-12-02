@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { test, expect } from './fixtures';
+import { test, expect, prepareRecordingPage } from './fixtures';
 import { openSurvey, selectSpecies } from './utils';
 
 const PROJECT_ID = '9002';
@@ -33,7 +33,13 @@ const projectLocations = [
 const section = location('1002', 'Project Section', '778', '1001');
 const baitTrap = location('3002', 'Project Bait Trap', '24554', '3001');
 
-async function prepareProjects(page: Page, requiresApproval = false) {
+async function prepareProjects(
+  page: Page,
+  {
+    requiresApproval = false,
+    defaultGroupId,
+  }: { requiresApproval?: boolean; defaultGroupId?: string } = {}
+) {
   let joined = false;
   const group = (
     id: string,
@@ -199,7 +205,13 @@ async function prepareProjects(page: Page, requiresApproval = false) {
     await route.fulfill({ json: { data, hits: { hits: [] } } });
   });
 
-  await page.evaluate(async () => {
+  await prepareRecordingPage(page, recordingPage =>
+    seedProjectRecordingData(recordingPage, defaultGroupId)
+  );
+}
+
+async function seedProjectRecordingData(page: Page, defaultGroupId?: string) {
+  await page.evaluate(async groupId => {
     const { mainStore, groupsStore } = window as any;
     const user = (await mainStore.findAll()).find(
       (record: any) => record.cid === 'user'
@@ -220,7 +232,11 @@ async function prepareProjects(page: Page, requiresApproval = false) {
     );
     await mainStore.save({
       ...app,
-      data: { ...app.data, useDayFlyingMothsOnly: true },
+      data: {
+        ...app.data,
+        useDayFlyingMothsOnly: true,
+        defaultGroupId: groupId,
+      },
     });
     await groupsStore.delete('fixture-project');
     await groupsStore.save({
@@ -230,15 +246,13 @@ async function prepareProjects(page: Page, requiresApproval = false) {
       createdAt: Date.now(),
       updatedAt: Date.now(),
     });
-  });
-  await page.reload();
-  await expect(page.locator('#home-home')).toBeVisible();
+  }, defaultGroupId);
 }
 
 test('shows pending project requests in My projects until approved', async ({
-  recordingPage: page,
+  homePage: page,
 }) => {
-  await prepareProjects(page, true);
+  await prepareProjects(page, { requiresApproval: true });
 
   const pendingSiteRequests: string[] = [];
   page.on('request', request => {
@@ -350,7 +364,7 @@ const surveys = [
 
 for (const survey of surveys) {
   test(`${survey.name}: joins, persists and selects a project location`, async ({
-    recordingPage: page,
+    homePage: page,
   }) => {
     await prepareProjects(page);
     await openSurvey(page, survey.name);
@@ -549,21 +563,9 @@ for (const survey of surveys) {
 
 for (const survey of surveys) {
   test(`${survey.name}: only count surveys prefill the project`, async ({
-    recordingPage: page,
+    homePage: page,
   }) => {
-    await prepareProjects(page);
-    await page.evaluate(async () => {
-      const store = (window as any).mainStore;
-      const app = (await store.findAll()).find(
-        (record: any) => record.cid === 'app'
-      );
-      await store.save({
-        ...app,
-        data: { ...app.data, defaultGroupId: '9001' },
-      });
-    });
-    await page.reload();
-    await expect(page.locator('#home-home')).toBeVisible();
+    await prepareProjects(page, { defaultGroupId: '9001' });
     await openSurvey(page, survey.name);
 
     if (survey.name === '15min Single Species Count') {
@@ -665,21 +667,9 @@ for (const survey of surveys.filter(item =>
 }
 
 test('creates a moth trap linked to the selected project', async ({
-  recordingPage: page,
+  homePage: page,
 }) => {
-  await prepareProjects(page);
-  await page.evaluate(async () => {
-    const { mainStore } = window as any;
-    const app = (await mainStore.findAll()).find(
-      (record: any) => record.cid === 'app'
-    );
-    await mainStore.save({
-      ...app,
-      data: { ...app.data, defaultGroupId: '9001' },
-    });
-  });
-  await page.reload();
-  await expect(page.locator('#home-home')).toBeVisible();
+  await prepareProjects(page, { defaultGroupId: '9001' });
 
   const trap = {
     ...location('2002', 'New project trap', '18879'),

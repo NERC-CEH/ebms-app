@@ -30,9 +30,9 @@ mobxConfig({ enforceActions: 'never' });
   if (!window.localStorage.getItem('_lastAppMigratedVersion'))
     window.localStorage.setItem('_lastAppMigratedVersion', '1.0.0');
 
+  await db.init();
   await migrationManager.run();
 
-  await db.init();
   await userModel.fetch();
   await appModel.fetch();
   await samples.fetch();

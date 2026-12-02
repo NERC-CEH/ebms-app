@@ -40,8 +40,6 @@ const migrations: Migration[] = [
     up: async () => {
       console.log('🔵 Starting migration to new model schema');
 
-      await db.init();
-
       try {
         await db.query({ sql: "UPDATE samples SET id = NULL WHERE id is ''" });
         await db.query({ sql: "UPDATE groups SET id = NULL WHERE id is ''" });
@@ -71,8 +69,6 @@ const migrations: Migration[] = [
     version: '1.35.0',
     name: 'Move 15min occurrence count to abundance',
     up: async () => {
-      await db.init();
-
       const records = await samplesStore.findAll();
       const migrateRecord = async (record: (typeof records)[number]) => {
         const storedSample = record.data as StoredSample;

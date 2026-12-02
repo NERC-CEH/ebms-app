@@ -54,8 +54,8 @@ const Taxon = () => {
 
     if (occurrence && isRecorded && !isTaxonUnknown) {
       const selectedTaxon = (selectedOccurrence: Occurrence) =>
-        occurrence.data.taxon?.warehouseId &&
         selectedOccurrence !== occurrence &&
+        selectedOccurrence.doesTaxonMatch(taxon) &&
         selectedOccurrence.data.comment === occurrence?.data?.comment &&
         selectedOccurrence.data.identifier === occurrence?.data?.identifier;
 

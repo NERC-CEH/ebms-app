@@ -67,7 +67,7 @@ test('migrates only 15min occurrence counts, including zero observations', async
   });
   expect(transect.data.samples[0].occurrences[0].data).toEqual({ count: 3 });
   expect(samplesStore.save).toHaveBeenCalledTimes(2);
-  expect(db.init).toHaveBeenCalledTimes(1);
+  expect(db.init).not.toHaveBeenCalled();
 
   localStorage.setItem('_lastAppMigratedVersion', '1.34.1');
   await migrationManager.run();

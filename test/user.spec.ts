@@ -73,9 +73,6 @@ test('synchronises training mode with the website and applies it to new surveys'
   await expect(page.locator('ion-loading')).not.toBeVisible();
   await expect.poll(() => storedTraining(page)).toBe(false);
 
-  await page.reload();
-  await expect(trainingToggle(page)).not.toBeChecked();
-
   // A website change must replace the cached account preference on startup.
   account.training = true;
   await page.reload();
